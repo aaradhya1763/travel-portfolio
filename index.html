@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aaradhya Rane | अंत अस्ति प्रारंभ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <a href="#hero" class="brand">
+      AARADHYA RANE
+      <span class="brand-tagline">अंत अस्ति प्रारंभ</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#featured-video">Featured</a>
+      <a href="#about">About</a>
+      <a href="#photos">Photos</a>
+      <a href="#videos">Reels</a>
+      <a href="#music">Soundtrack</a>
+      <a href="#enquiry">Enquiry</a>
+    </nav>
+    <a
+      href="https://www.instagram.com/aaradhya__rane/"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn-ig-nav"
+    >
+      Follow on Instagram
+    </a>
+  </header>
+
+  <!-- Hero / Introduction -->
+  <section id="hero" class="hero">
+    <div class="hero-content">
+      <p class="marathi-banner">अंत अस्ति प्रारंभ</p>
+      <p class="eyebrow">MUMBAI · HIMALAYAS · BEYOND</p>
+      <h1>Frames From the Road</h1>
+      <p class="subtitle">
+        Travel photography, mountain stories, and short-form cinema.
+      </p>
+      <div class="hero-actions">
+        <a
+          href="https://www.instagram.com/aaradhya__rane/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary"
+        >
+          Follow @aaradhya__rane
+        </a>
+        <a href="#photos" class="btn-secondary">Explore Gallery</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Video (between Hero and On the Road) -->
+  <section id="featured-video" class="section featured-video-section">
+    <div class="section-header">
+      <h2>Featured Film</h2>
+      <p>A random highlight from the road—pauses automatically when you scroll past.</p>
+    </div>
+    <div id="featured-video-wrap" class="featured-video-wrap">
+      <div id="featured-player-box" class="featured-player-box"></div>
+      <div class="featured-video-actions">
+        <button id="featured-fs-btn" class="btn-secondary btn-sm" type="button">
+          &#x26F6; Full Screen
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / Portraits Section -->
+  <section id="about" class="section section-alt">
+    <div class="section-header">
+      <h2>On the Road</h2>
+      <p>Behind the lens—chasing mountain light, trails, and stories worth remembering.</p>
+    </div>
+    <div id="portrait-grid" class="portrait-grid"></div>
+  </section>
+
+  <!-- Photography Section (12 shuffled, zero gaps) -->
+  <section id="photos" class="section">
+    <div class="section-header">
+      <h2>Photography</h2>
+      <p>12 curated frames shuffled on every visit. Hover to enlarge, click for full view.</p>
+    </div>
+    <div id="photo-grid" class="photo-grid"></div>
+    <div class="cta-strip">
+      <p>Want fresh travel drops and behind-the-scenes stories?</p>
+      <a
+        href="https://www.instagram.com/aaradhya__rane/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-primary"
+      >
+        Follow @aaradhya__rane on Instagram
+      </a>
+    </div>
+  </section>
+
+  <!-- Vertical 9:16 Reels Section (5 shuffled) -->
+  <section id="videos" class="section section-alt">
+    <div class="section-header">
+      <h2>Videography &amp; Reels</h2>
+      <p>5 vertical 9:16 reels shuffled on every visit. Hover to enlarge or open full screen.</p>
+    </div>
+    <div id="video-grid" class="video-grid"></div>
+  </section>
+
+  <!-- Embedded Soundtrack Section (lower down) -->
+  <section id="music" class="section music-section">
+    <div class="section-header">
+      <h2>Travel Soundtrack</h2>
+      <p>Playlist embed for browsing—use the floating button in the corner to play or skip in the background.</p>
+    </div>
+    <div class="music-player-wrap">
+      <iframe
+        title="Travel Playlist"
+        src="https://www.youtube.com/embed/videoseries?list=PLT5Lk8xPegn0&rel=0"
+        allow="autoplay; encrypted-media; picture-in-picture"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </section>
+
+  <!-- Enquiry Section -->
+  <section id="enquiry" class="section section-alt">
+    <div class="section-header">
+      <h2>Enquiry &amp; Collaborations</h2>
+      <p>For travel shoots, brand collaborations, or reel edits.</p>
+    </div>
+    <form id="enquiry-form" class="enquiry-form">
+      <div class="form-group">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required placeholder="Your name" />
+      </div>
+      <div class="form-group">
+        <label for="contact">Email or Instagram Handle</label>
+        <input
+          type="text"
+          id="contact"
+          name="contact"
+          required
+          placeholder="you@email.com or @handle"
+        />
+      </div>
+      <div class="form-group">
+        <label for="projectType">Project Type</label>
+        <select id="projectType" name="projectType" required>
+          <option value="Brand Collaboration">Brand Collaboration</option>
+          <option value="Travel Shoot">Travel Shoot</option>
+          <option value="Reel / Video Edit">Reel / Video Edit</option>
+          <option value="Print / Licensing">Print / Licensing</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea
+          id="message"
+          name="message"
+          rows="4"
+          required
+          placeholder="Tell me about your idea, dates, or destination..."
+        ></textarea>
+      </div>
+      <button type="submit" id="submit-btn" class="btn-primary full-width">
+        Send Enquiry
+      </button>
+      <p id="form-status" class="form-status"></p>
+    </form>
+  </section>
+
+  <footer class="footer">
+    <div>
+      <p>&copy; 2026 Aaradhya Rane</p>
+      <span class="footer-tagline">अंत अस्ति प्रारंभ</span>
+    </div>
+    <a
+      href="https://www.instagram.com/aaradhya__rane/"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      @aaradhya__rane
+    </a>
+  </footer>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox hidden">
+    <button id="lightbox-close" class="lightbox-close" aria-label="Close">&times;</button>
+    <img id="lightbox-img" src="" alt="Full preview" />
+    <a
+      href="https://www.instagram.com/aaradhya__rane/"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn-primary lightbox-cta"
+    >
+      Follow @aaradhya__rane
+    </a>
+  </div>
+
+  <!-- Floating YouTube Music Widget -->
+  <div class="music-widget">
+    <div id="yt-mini-panel" class="yt-mini-panel collapsed">
+      <div id="yt-player"></div>
+      <p class="music-note">
+        Streaming from YouTube Playlist. Tracks that block embeds auto-skip.
+      </p>
+    </div>
+    <div class="music-controls">
+      <button id="prev-track" class="ctrl-btn" title="Previous track" aria-label="Previous">&#9198;</button>
+      <button id="play-pause" class="ctrl-btn ctrl-main" title="Play or Pause" aria-label="Play or Pause">&#9654;</button>
+      <button id="next-track" class="ctrl-btn" title="Next track" aria-label="Next">&#9197;</button>
+      <button id="toggle-panel" class="ctrl-btn ctrl-label" title="Show or hide player">Soundtrack</button>
+    </div>
+  </div>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="script.js"></script>
+</body>
+</html>
