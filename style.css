@@ -492,47 +492,12 @@ body {
   cursor: pointer;
 }
 
-/* Floating YouTube Music Widget */
+/* Floating YouTube Music Controls */
 .music-widget {
   position: fixed;
   right: 1.25rem;
   bottom: 1.25rem;
   z-index: 500;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.6rem;
-}
-
-.yt-mini-panel {
-  width: 300px;
-  background: rgba(21, 30, 41, 0.97);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
-}
-
-.yt-mini-panel.collapsed {
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-  pointer-events: none;
-  position: absolute;
-}
-
-.yt-mini-panel iframe {
-  width: 300px;
-  height: 170px;
-  border: 0;
-  display: block;
-}
-
-.music-note {
-  font-size: 0.72rem;
-  color: var(--muted);
-  padding: 0.45rem 0.7rem;
-  line-height: 1.35;
 }
 
 .music-controls {
