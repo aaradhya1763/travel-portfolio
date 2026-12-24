@@ -161,20 +161,18 @@ shuffleAndPick(ALL_VIDEOS, 5).forEach((video) => {
   videoGrid.appendChild(card);
 });
 
-// Floating YouTube Playlist Player
+// Single Synced YouTube Playlist Player (controls both #music and floating bar)
 let ytPlayer = null;
 let isPlaying = false;
 
 const playPauseBtn = document.getElementById("play-pause");
 const prevBtn = document.getElementById("prev-track");
 const nextBtn = document.getElementById("next-track");
-const togglePanelBtn = document.getElementById("toggle-panel");
-const ytMiniPanel = document.getElementById("yt-mini-panel");
 
 window.onYouTubeIframeAPIReady = function () {
   ytPlayer = new YT.Player("yt-player", {
-    height: "170",
-    width: "300",
+    height: "360",
+    width: "100%",
     playerVars: {
       listType: "playlist",
       list: YT_PLAYLIST_ID,
@@ -214,10 +212,6 @@ prevBtn.addEventListener("click", () => {
 
 nextBtn.addEventListener("click", () => {
   if (ytPlayer && ytPlayer.nextVideo) ytPlayer.nextVideo();
-});
-
-togglePanelBtn.addEventListener("click", () => {
-  ytMiniPanel.classList.toggle("collapsed");
 });
 
 // Handle Enquiry Form -> Google Sheets
