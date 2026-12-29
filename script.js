@@ -233,16 +233,19 @@ body {
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
 }
 
-.featured-player-box iframe {
+.featured-player-box iframe,
+.featured-player-box video {
   width: 100%;
   height: 100%;
   border: 0;
   display: block;
+  object-fit: cover;
 }
 
 .featured-video-actions {
   display: flex;
   justify-content: flex-end;
+  gap: 0.6rem;
   margin-top: 0.8rem;
 }
 
