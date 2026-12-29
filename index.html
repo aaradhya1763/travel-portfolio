@@ -3,189 +3,214 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aaradhya Rane | अंत अस्ति प्रारंभ</title>
-  <meta name="description" content="Travel photography, mountain stories, and vertical reels by Aaradhya Rane (@aaradhya__rane)." />
+  <title>Aaradhya Rane — अंत अस्ति प्रारंभ</title>
+  <meta name="description" content="Travel photography, Himalayan field notes, and vertical cinema by Aaradhya Rane (@aaradhya__rane)." />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="apple-touch-icon" href="favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="navbar">
-    <a href="#hero" class="brand">
-      AARADHYA RANE
-      <span class="brand-tagline">अंत अस्ति प्रारंभ</span>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- Floating Glass Dock -->
+  <header class="dock">
+    <a href="#hero" class="dock-brand">
+      <span>RANE</span>
+      <small>अंत अस्ति प्रारंभ</small>
     </a>
-    <nav class="nav-links">
-      <a href="#featured-video">Featured</a>
-      <a href="#about">About</a>
-      <a href="#photos">Photos</a>
+    <nav class="dock-nav">
+      <a href="#featured-video">Film</a>
+      <a href="#about">Field</a>
+      <a href="#photos">Frames</a>
       <a href="#videos">Reels</a>
-      <a href="#enquiry">DM Enquiry</a>
+      <a href="#enquiry">DM</a>
     </nav>
     <a
       href="https://www.instagram.com/aaradhya__rane/"
       target="_blank"
       rel="noopener noreferrer"
-      class="btn-ig-nav"
+      class="dock-cta"
     >
-      Follow on Instagram
+      @aaradhya__rane
     </a>
   </header>
 
-  <!-- Hero / Introduction -->
+  <!-- Asymmetric Editorial Hero -->
   <section id="hero" class="hero">
-    <div class="hero-content">
-      <p class="marathi-banner">अंत अस्ति प्रारंभ</p>
-      <p class="eyebrow">MUMBAI · HIMALAYAS · BEYOND</p>
-      <h1>Frames From the Road</h1>
-      <p class="subtitle">
-        Travel photography, mountain stories, and short-form cinema.
-      </p>
-      <div class="hero-actions">
-        <a
-          href="https://www.instagram.com/aaradhya__rane/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-primary"
-        >
-          Follow @aaradhya__rane
-        </a>
-        <a href="#photos" class="btn-secondary">Explore Gallery</a>
+    <div class="hero-watermark" aria-hidden="true">अंत अस्ति प्रारंभ</div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="hero-kicker">
+          <span class="pulse-dot"></span>
+          MUMBAI · SAHYADRI · HIMALAYAS
+        </div>
+        <h1>
+          Quiet altitude,<br />
+          <em>raw motion.</em>
+        </h1>
+        <p class="hero-lead">
+          Mobile travel photography and vertical cinema by Aaradhya Rane. Every visit shuffles a fresh cut from the archive.
+        </p>
+        <div class="hero-actions">
+          <a
+            href="https://www.instagram.com/aaradhya__rane/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-saffron"
+          >
+            Follow on Instagram
+          </a>
+          <a href="#featured-video" class="btn-outline">Watch Featured Cut</a>
+        </div>
       </div>
+
+      <aside class="hero-rail">
+        <div class="rail-card">
+          <span class="rail-label">Mantra</span>
+          <strong class="rail-deva">अंत अस्ति प्रारंभ</strong>
+          <span class="rail-sub">Every ending is a departure</span>
+        </div>
+        <div class="rail-card">
+          <span class="rail-label">Archive Mode</span>
+          <strong>Randomized</strong>
+          <span class="rail-sub">12 frames · 5 reels · 1 film</span>
+        </div>
+      </aside>
     </div>
   </section>
 
-  <!-- Featured Video (between Hero and On the Road) -->
-  <section id="featured-video" class="section featured-video-section">
-    <div class="section-header">
-      <h2>Featured Film</h2>
-      <p>Plays muted when in view and pauses automatically when you scroll past.</p>
+  <!-- Featured Video (scroll-triggered muted playback + pause on scroll) -->
+  <section id="featured-video" class="wrap section-block">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">01 / FEATURED FILM</span>
+        <h2>Selected Dispatch</h2>
+      </div>
+      <div class="controls-row">
+        <button id="featured-mute-btn" class="chip-btn" type="button">Unmute</button>
+        <button id="featured-fs-btn" class="chip-btn chip-accent" type="button">&#x26F6; Full Screen</button>
+      </div>
     </div>
-    <div id="featured-video-wrap" class="featured-video-wrap">
+    <div class="featured-frame">
       <div id="featured-player-box" class="featured-player-box"></div>
-      <div class="featured-video-actions">
-        <button id="featured-mute-btn" class="btn-secondary btn-sm" type="button">
-          Unmute
-        </button>
-        <button id="featured-fs-btn" class="btn-secondary btn-sm" type="button">
-          &#x26F6; Full Screen
-        </button>
+    </div>
+  </section>
+
+  <!-- On the Road Bento -->
+  <section id="about" class="wrap section-block">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">02 / ON THE ROAD</span>
+        <h2>Behind the Lens</h2>
       </div>
+      <p class="head-note">Shuffled field portraits from high passes and late-night detours.</p>
     </div>
+    <div id="portrait-grid" class="bento-portraits"></div>
   </section>
 
-  <!-- About / Portraits Section -->
-  <section id="about" class="section section-alt">
-    <div class="section-header">
-      <h2>On the Road</h2>
-      <p>Behind the lens—chasing mountain light, trails, and stories worth remembering.</p>
+  <!-- Photography Editorial Grid (12 shuffled, zero gaps) -->
+  <section id="photos" class="wrap section-block">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">03 / PHOTOGRAPHY</span>
+        <h2>Contact Sheet</h2>
+      </div>
+      <p class="head-note">12 frames per load · Hover to inspect full frame · Click to expand</p>
     </div>
-    <div id="portrait-grid" class="portrait-grid"></div>
-  </section>
-
-  <!-- Photography Section (12 shuffled, zero gaps) -->
-  <section id="photos" class="section">
-    <div class="section-header">
-      <h2>Photography</h2>
-      <p>12 curated frames shuffled on every visit. Hover to enlarge, click for full view.</p>
-    </div>
-    <div id="photo-grid" class="photo-grid"></div>
-    <div class="cta-strip">
-      <p>Want fresh travel drops and behind-the-scenes stories?</p>
+    <div id="photo-grid" class="sheet-grid"></div>
+    <div class="ig-banner">
+      <div>
+        <strong>New drops land on Instagram first</strong>
+        <span>Behind-the-scenes clips, location pins, and unedited frames.</span>
+      </div>
       <a
         href="https://www.instagram.com/aaradhya__rane/"
         target="_blank"
         rel="noopener noreferrer"
-        class="btn-primary"
+        class="btn-saffron"
       >
-        Follow @aaradhya__rane on Instagram
+        Follow @aaradhya__rane
       </a>
     </div>
   </section>
 
-  <!-- Vertical 9:16 Reels Section (5 shuffled) -->
-  <section id="videos" class="section section-alt">
-    <div class="section-header">
-      <h2>Videography &amp; Reels</h2>
-      <p>5 vertical 9:16 reels shuffled on every visit. Hover to enlarge or open full screen.</p>
+  <!-- Vertical 9:16 Reels Strip (5 shuffled) -->
+  <section id="videos" class="wrap section-block">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">04 / VERTICAL CINEMA</span>
+        <h2>9:16 Reels</h2>
+      </div>
+      <p class="head-note">5 randomized cuts · Hover to scale · Full screen on PC &amp; phone</p>
     </div>
-    <div id="video-grid" class="video-grid"></div>
+    <div id="video-grid" class="reels-strip"></div>
   </section>
 
-  <!-- Direct Instagram DM Enquiry Section (No Google Sheets) -->
-  <section id="enquiry" class="section">
-    <div class="section-header">
-      <h2>Direct DM Enquiry</h2>
-      <p>Copies your brief and opens @aaradhya__rane DMs directly—no spreadsheets.</p>
+  <!-- Direct Instagram DM Enquiry (Zero Google Sheets) -->
+  <section id="enquiry" class="wrap section-block">
+    <div class="dm-panel">
+      <div class="dm-copy">
+        <span class="eyebrow">05 / DIRECT ENQUIRY</span>
+        <h2>Skip forms.<br />Open the DM.</h2>
+        <p>
+          No spreadsheets or backend queues. Fill your brief and it copies straight to your clipboard while opening <strong>@aaradhya__rane</strong> messages.
+        </p>
+        <div class="dm-tag">अंत अस्ति प्रारंभ · Mumbai &amp; Touring</div>
+      </div>
+
+      <form id="enquiry-form" class="dm-form">
+        <div class="input-line">
+          <label for="name">Name</label>
+          <input id="name" type="text" required placeholder="Your name or studio" />
+        </div>
+        <div class="input-line">
+          <label for="contact">Handle or Email</label>
+          <input id="contact" type="text" required placeholder="@brand or name@domain.com" />
+        </div>
+        <div class="input-line">
+          <label for="projectType">Scope</label>
+          <select id="projectType" required>
+            <option value="Brand Collaboration">Brand Collaboration</option>
+            <option value="Travel Shoot">Travel Shoot</option>
+            <option value="Reel / Video Edit">Reel / Video Edit</option>
+            <option value="Print / Licensing">Print / Licensing</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="input-line">
+          <label for="message">Brief</label>
+          <textarea id="message" rows="3" required placeholder="Dates, destination, or direction..."></textarea>
+        </div>
+        <button id="submit-btn" type="submit" class="btn-saffron full">
+          Copy Brief &amp; Open Instagram DM
+        </button>
+        <p id="form-status" class="dm-status"></p>
+      </form>
     </div>
-    <form id="enquiry-form" class="enquiry-form">
-      <div class="form-group">
-        <label for="name">Name</label>
-        <input type="text" id="name" name="name" required placeholder="Your name" />
-      </div>
-      <div class="form-group">
-        <label for="contact">Email or Instagram Handle</label>
-        <input
-          type="text"
-          id="contact"
-          name="contact"
-          required
-          placeholder="you@email.com or @handle"
-        />
-      </div>
-      <div class="form-group">
-        <label for="projectType">Project Type</label>
-        <select id="projectType" name="projectType" required>
-          <option value="Brand Collaboration">Brand Collaboration</option>
-          <option value="Travel Shoot">Travel Shoot</option>
-          <option value="Reel / Video Edit">Reel / Video Edit</option>
-          <option value="Print / Licensing">Print / Licensing</option>
-          <option value="Other">Other</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label for="message">Message</label>
-        <textarea
-          id="message"
-          name="message"
-          rows="4"
-          required
-          placeholder="Tell me about your idea, dates, or destination..."
-        ></textarea>
-      </div>
-      <button type="submit" id="submit-btn" class="btn-primary full-width">
-        Copy &amp; Open Instagram DM
-      </button>
-      <p id="form-status" class="form-status"></p>
-    </form>
   </section>
 
-  <footer class="footer">
+  <footer class="wrap foot">
     <div>
-      <p>&copy; 2026 Aaradhya Rane</p>
-      <span class="footer-tagline">अंत अस्ति प्रारंभ</span>
+      <strong>Aaradhya Rane</strong>
+      <span>अंत अस्ति प्रारंभ</span>
     </div>
-    <a
-      href="https://www.instagram.com/aaradhya__rane/"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      @aaradhya__rane
+    <a href="https://www.instagram.com/aaradhya__rane/" target="_blank" rel="noopener noreferrer">
+      Instagram · @aaradhya__rane
     </a>
   </footer>
 
   <!-- Lightbox -->
-  <div id="lightbox" class="lightbox hidden">
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
     <button id="lightbox-close" class="lightbox-close" aria-label="Close">&times;</button>
-    <img id="lightbox-img" src="" alt="Full preview" />
+    <img id="lightbox-img" src="" alt="Expanded frame" />
     <a
       href="https://www.instagram.com/aaradhya__rane/"
       target="_blank"
       rel="noopener noreferrer"
-      class="btn-primary lightbox-cta"
+      class="btn-saffron"
     >
       Follow @aaradhya__rane
     </a>
