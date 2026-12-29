@@ -14,9 +14,9 @@ const FEATURED_VIDEOS = [
 
 // 3. Portraits (me_1, me_2, me_3 — shuffled per visitor)
 const PORTRAITS = [
-  { id: "14lfydOrxEU60xva4HJdEIZADjkmKO8qk", alt: "Aaradhya resting with mountain view" },
-  { id: "11w4aA0Q6j9uWQC3IEhTKBuwG6f42dd53", alt: "Aaradhya facing snowy peaks" },
-  { id: "1_yUS_gp2QXf4oloHoCA-MRQrj0NZi3yU", alt: "Aaradhya on the road" }
+  { id: "14lfydOrxEU60xva4HJdEIZADjkmKO8qk", alt: "Aaradhya Rane resting with mountain view" },
+  { id: "11w4aA0Q6j9uWQC3IEhTKBuwG6f42dd53", alt: "Aaradhya Rane facing snowy peaks" },
+  { id: "1_yUS_gp2QXf4oloHoCA-MRQrj0NZi3yU", alt: "Aaradhya Rane on the road" }
 ];
 
 // 4. Photography Pool (randomly picks & shuffles EXACTLY 12 per visitor)
