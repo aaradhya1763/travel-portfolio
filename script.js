@@ -1,14 +1,14 @@
-// 1. Direct Instagram DM target (replaces Google Sheets / Apps Script)
+// 1. Direct Instagram DM target (no Google Sheets / Apps Script)
 const INSTAGRAM_DM_URL = "https://ig.me/m/aaradhya__rane";
 
 // 2. Featured Videos (randomly picks 1 below Hero on every load)
-// Set mp4Url (e.g. "media/featured.mp4") for guaranteed muted autoplay on scroll;
-// leaves driveId as fallback when mp4Url is empty.
+// Add a direct mp4Url (e.g. "media/featured.mp4") for true muted scroll autoplay;
+// falls back to Google Drive /preview iframe when mp4Url is blank.
 const FEATURED_VIDEOS = [
   {
     mp4Url: "",
     driveId: "1X4iHFr_bYU4pS1_YbMXG4lZmTgkMmCg-",
-    title: "Featured Travel Film"
+    title: "Selected Dispatch"
   }
 ];
 
@@ -19,7 +19,7 @@ const PORTRAITS = [
   { id: "1_yUS_gp2QXf4oloHoCA-MRQrj0NZi3yU", alt: "Aaradhya on the road" }
 ];
 
-// 4. Travel Photography Pool (randomly picks & shuffles EXACTLY 12 per visitor)
+// 4. Photography Pool (randomly picks & shuffles EXACTLY 12 per visitor)
 const ALL_PHOTOS = [
   { id: "1eQ25trO888dotw8lOeNsGLrp-rPYz48B", alt: "Travel frame 1" },
   { id: "1dxRjAqJ06KDFJyImT0a_kjpMuloHdmf_", alt: "Travel frame 2" },
@@ -46,7 +46,6 @@ const ALL_VIDEOS = [
   { id: "1fa59Q5xyw_TBws_kef_UpY7GLbG32xQg", title: "Reel 6" }
 ];
 
-// Helper: Fisher-Yates shuffle & slice
 function shuffleAndPick(list, count) {
   const arr = [...list];
   for (let i = arr.length - 1; i > 0; i--) {
@@ -56,14 +55,13 @@ function shuffleAndPick(list, count) {
   return arr.slice(0, Math.min(count, arr.length));
 }
 
-// Helper: Cross-browser Fullscreen (PC + Mobile)
 function openFullscreen(el) {
   if (el.requestFullscreen) el.requestFullscreen();
   else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
   else if (el.msRequestFullscreen) el.msRequestFullscreen();
 }
 
-// Featured Video: muted autoplay on scroll when mp4Url is provided; Drive iframe fallback
+// Featured Video: muted playback on scroll when mp4Url is set; Drive iframe fallback
 const featuredBox = document.getElementById("featured-player-box");
 const featuredMuteBtn = document.getElementById("featured-mute-btn");
 const featuredFsBtn = document.getElementById("featured-fs-btn");
@@ -90,19 +88,16 @@ if (chosenFeatured.mp4Url) {
     featuredMuteBtn.textContent = featuredVideoEl.muted ? "Unmute" : "Mute";
   });
 
-  const featuredObserver = new IntersectionObserver(
+  const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          featuredVideoEl.play().catch(() => {});
-        } else {
-          featuredVideoEl.pause();
-        }
+        if (entry.isIntersecting) featuredVideoEl.play().catch(() => {});
+        else featuredVideoEl.pause();
       });
     },
     { threshold: 0.3 }
   );
-  featuredObserver.observe(featuredVideoEl);
+  observer.observe(featuredVideoEl);
 } else {
   featuredMuteBtn.style.display = "none";
   featuredBox.innerHTML = `
@@ -115,21 +110,18 @@ if (chosenFeatured.mp4Url) {
     ></iframe>
   `;
 
-  const featuredObserver = new IntersectionObserver(
+  const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         const iframe = document.getElementById("featured-iframe");
         if (!iframe) return;
-        if (!entry.isIntersecting) {
-          iframe.src = "";
-        } else if (!iframe.getAttribute("src")) {
-          iframe.src = featuredDriveSrc;
-        }
+        if (!entry.isIntersecting) iframe.src = "";
+        else if (!iframe.getAttribute("src")) iframe.src = featuredDriveSrc;
       });
     },
     { threshold: 0.15 }
   );
-  featuredObserver.observe(document.getElementById("featured-video"));
+  observer.observe(document.getElementById("featured-video"));
 }
 
 featuredFsBtn.addEventListener("click", () => {
@@ -138,45 +130,43 @@ featuredFsBtn.addEventListener("click", () => {
   openFullscreen(target);
 });
 
-// Lightbox Elements
+// Lightbox
 const lightbox = document.getElementById("lightbox");
 const lightboxImg = document.getElementById("lightbox-img");
 const lightboxClose = document.getElementById("lightbox-close");
 
-function renderPhotoCard(item, container) {
+function renderTile(item, container) {
   const url = `https://lh3.googleusercontent.com/d/${item.id}`;
-  const card = document.createElement("div");
-  card.className = "photo-card";
-  card.innerHTML = `<img src="${url}" alt="${item.alt}" loading="lazy" />`;
-  card.addEventListener("click", () => {
+  const tile = document.createElement("div");
+  tile.className = "frame-tile";
+  tile.innerHTML = `<img src="${url}" alt="${item.alt}" loading="lazy" />`;
+  tile.addEventListener("click", () => {
     lightboxImg.src = url;
     lightbox.classList.remove("hidden");
   });
-  container.appendChild(card);
+  container.appendChild(tile);
 }
 
-// Render Shuffled Portraits
+// Portraits
 const portraitGrid = document.getElementById("portrait-grid");
-shuffleAndPick(PORTRAITS, PORTRAITS.length).forEach((p) =>
-  renderPhotoCard(p, portraitGrid)
-);
+shuffleAndPick(PORTRAITS, PORTRAITS.length).forEach((p) => renderTile(p, portraitGrid));
 
-// Render 12 Shuffled Photos
+// 12 Shuffled Photos
 const photoGrid = document.getElementById("photo-grid");
-shuffleAndPick(ALL_PHOTOS, 12).forEach((p) => renderPhotoCard(p, photoGrid));
+shuffleAndPick(ALL_PHOTOS, 12).forEach((p) => renderTile(p, photoGrid));
 
 lightboxClose.addEventListener("click", () => lightbox.classList.add("hidden"));
 lightbox.addEventListener("click", (e) => {
   if (e.target === lightbox) lightbox.classList.add("hidden");
 });
 
-// Render 5 Shuffled Vertical 9:16 Reels with Full Screen button
+// 5 Shuffled Vertical 9:16 Reels
 const videoGrid = document.getElementById("video-grid");
 shuffleAndPick(ALL_VIDEOS, 5).forEach((video) => {
-  const card = document.createElement("div");
-  card.className = "video-card";
-  card.innerHTML = `
-    <div class="reel-frame-wrap">
+  const tile = document.createElement("div");
+  tile.className = "reel-tile";
+  tile.innerHTML = `
+    <div class="reel-media">
       <iframe
         src="https://drive.google.com/file/d/${video.id}/preview"
         title="${video.title}"
@@ -185,16 +175,14 @@ shuffleAndPick(ALL_VIDEOS, 5).forEach((video) => {
         loading="lazy"
       ></iframe>
     </div>
-    <div class="video-meta">
+    <div class="reel-foot">
       <span>${video.title}</span>
-      <button type="button" class="fs-btn" title="Full Screen">&#x26F6; Full Screen</button>
+      <button type="button" class="reel-fs">&#x26F6; Full Screen</button>
     </div>
   `;
-  const iframe = card.querySelector("iframe");
-  card.querySelector(".fs-btn").addEventListener("click", () => {
-    openFullscreen(iframe);
-  });
-  videoGrid.appendChild(card);
+  const iframe = tile.querySelector("iframe");
+  tile.querySelector(".reel-fs").addEventListener("click", () => openFullscreen(iframe));
+  videoGrid.appendChild(tile);
 });
 
 // Direct Instagram DM Enquiry (no Google Sheets)
@@ -205,16 +193,15 @@ form.addEventListener("submit", async (e) => {
   e.preventDefault();
   const name = document.getElementById("name").value.trim();
   const contact = document.getElementById("contact").value.trim();
-  const projectType = document.getElementById("projectType").value;
-  const message = document.getElementById("message").value.trim();
-  const dmText = `Hi Aaradhya, I'm ${name} (${contact}) — ${projectType}: ${message}`;
+  const scope = document.getElementById("projectType").value;
+  const brief = document.getElementById("message").value.trim();
+  const text = `Hi Aaradhya, I'm ${name} (${contact}) — ${scope}: ${brief}`;
 
   try {
-    await navigator.clipboard.writeText(dmText);
-    statusEl.textContent = "Message copied! Opening Instagram DM...";
+    await navigator.clipboard.writeText(text);
+    statusEl.textContent = "Copied! Opening Instagram DM...";
   } catch {
     statusEl.textContent = "Opening Instagram DM...";
   }
-  statusEl.style.color = "#f49d4a";
   window.open(INSTAGRAM_DM_URL, "_blank", "noopener");
 });
