@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Aaradhya Rane — Senior Analyst at Media.net &amp; Travel Photographer in Mumbai</title>
   <meta name="description" content="Official portfolio of Aaradhya Rane, Senior Analyst at Media.net in Mumbai and travel photographer capturing Himalayan trails and vertical cinema." />
   <link rel="canonical" href="https://aaradhya1763.github.io/travel-portfolio/" />
@@ -54,20 +54,34 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="ambient-glow" aria-hidden="true"></div>
+  <!-- Constant Anchored Background Stage -->
+  <div class="backdrop-stage" aria-hidden="true">
+    <div id="constant-bg" class="constant-bg"></div>
+    <div class="glass-aura"></div>
+    <div class="film-grain"></div>
+  </div>
 
-  <!-- Floating Glass Dock -->
+  <!-- Letterbox Bars + Reel Timecode HUD -->
+  <div class="letterbox-top" aria-hidden="true">
+    <div id="reel-progress-bar" class="reel-progress-bar"></div>
+  </div>
+  <div class="letterbox-bottom" aria-hidden="true">
+    <span id="reel-timecode" class="reel-timecode">REEL 01 · 00:00</span>
+    <span id="reel-act-label" class="reel-act-label">OPENING</span>
+  </div>
+
+  <!-- Floating Liquid Glass Dock -->
   <header class="dock">
     <a href="#hero" class="dock-brand">
-      <span>AARADHYA</span>
+      <span>RANE</span>
       <small>अंत अस्ति प्रारंभ</small>
     </a>
     <nav class="dock-nav">
-      <a href="#featured-video">Film</a>
-      <a href="#about">Field</a>
-      <a href="#photos">Frames</a>
-      <a href="#videos">Reels</a>
-      <a href="#enquiry">DM</a>
+      <a href="#featured-video">Act I</a>
+      <a href="#about">Act II</a>
+      <a href="#photos">Act III</a>
+      <a href="#videos">Act IV</a>
+      <a href="#enquiry">Act V</a>
     </nav>
     <a
       href="https://www.instagram.com/aaradhya__rane/"
@@ -79,28 +93,29 @@
     </a>
   </header>
 
-  <!-- Asymmetric Editorial Hero -->
-  <section id="hero" class="hero">
+  <!-- Opening Title Sequence -->
+  <section id="hero" class="hero cinema-act is-visible" data-act="OPENING">
     <div class="hero-watermark" aria-hidden="true">अंत अस्ति प्रारंभ</div>
+
     <div class="hero-grid">
       <div class="hero-copy">
         <div class="hero-kicker">
           <span class="pulse-dot"></span>
-          MUMBAI · SAHYADRI · HIMALAYAS
+          CONSTANT BACKDROP · SCROLL-GRADED REEL
         </div>
         <h1>
-          Quiet altitude,<br />
-          <em>raw motion.</em>
+          Every ending<br />
+          <em>begins again.</em>
         </h1>
         <p class="hero-lead">
-          Mobile travel photography and vertical cinema by Aaradhya Rane—Senior Analyst at Media.net in Mumbai and travel photographer. Every visit shuffles a fresh cut from the archive.
+          A continuous travel cut by Aaradhya Rane—Senior Analyst at Media.net in Mumbai and travel photographer. Keep scrolling: the backdrop holds steady while the grade shifts from frame to frame.
         </p>
         <div class="hero-actions">
           <a
             href="https://www.instagram.com/aaradhya__rane/"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-saffron"
+            class="glass-btn glass-btn-accent"
           >
             Instagram
           </a>
@@ -108,112 +123,112 @@
             href="https://www.linkedin.com/in/aaradhya-rane-867a4024b/"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-outline"
+            class="glass-btn"
           >
             LinkedIn
           </a>
-          <a href="#featured-video" class="btn-outline">Watch Featured Cut</a>
+          <a href="#featured-video" class="glass-btn">Roll Film</a>
         </div>
       </div>
 
       <aside class="hero-rail">
-        <div class="rail-card">
-          <span class="rail-label">Mantra</span>
+        <div class="glass-card rail-card">
+          <span class="rail-label">Title Card</span>
           <strong class="rail-deva">अंत अस्ति प्रारंभ</strong>
-          <span class="rail-sub">End is the Begining</span>
+          <span class="rail-sub">Mumbai · Sahyadri · Himalayas</span>
         </div>
-        <div class="rail-card">
-          <span class="rail-label">Archive Mode</span>
-          <strong>Randomized</strong>
-          <span class="rail-sub">12 frames · 5 reels · 1 film</span>
+        <div class="glass-card rail-card">
+          <span class="rail-label">Live Scroll Grade</span>
+          <div id="palette-swatches" class="palette-swatches" title="Updates as you scroll"></div>
+          <span id="palette-caption" class="rail-sub">Scroll to shift frame colors</span>
         </div>
       </aside>
     </div>
   </section>
 
-  <!-- Featured Video (scroll-triggered muted playback + pause on scroll) -->
-  <section id="featured-video" class="wrap section-block">
-    <div class="section-head">
+  <!-- ACT I: Featured Film -->
+  <section id="featured-video" class="wrap cinema-act" data-act="ACT I · FILM">
+    <div class="act-head">
       <div>
-        <span class="eyebrow">01 / FEATURED FILM</span>
-        <h2>Selected Dispatch</h2>
+        <span class="act-tag">ACT I · THE DISPATCH</span>
+        <h2>Featured Film</h2>
       </div>
       <div class="controls-row">
-        <button id="featured-mute-btn" class="chip-btn" type="button">Unmute</button>
-        <button id="featured-fs-btn" class="chip-btn chip-accent" type="button">&#x26F6; Full Screen</button>
+        <button id="featured-mute-btn" class="glass-btn glass-btn-sm" type="button">Unmute</button>
+        <button id="featured-fs-btn" class="glass-btn glass-btn-sm glass-btn-accent" type="button">&#x26F6; Full Screen</button>
       </div>
     </div>
-    <div class="featured-frame">
+    <div class="glass-card cinema-screen">
       <div id="featured-player-box" class="featured-player-box"></div>
     </div>
   </section>
 
-  <!-- On the Road Bento -->
-  <section id="about" class="wrap section-block">
-    <div class="section-head">
+  <!-- ACT II: On the Road -->
+  <section id="about" class="wrap cinema-act" data-act="ACT II · ROAD">
+    <div class="act-head">
       <div>
-        <span class="eyebrow">02 / ON THE ROAD</span>
-        <h2>Behind the Lens</h2>
+        <span class="act-tag">ACT II · CHARACTER STUDY</span>
+        <h2>On the Road</h2>
       </div>
-      <p class="head-note">Shuffled field portraits from high passes and late-night detours.</p>
+      <p class="act-note">Portraits shuffled per screening—passes, cold air, and detours.</p>
     </div>
     <div id="portrait-grid" class="bento-portraits"></div>
   </section>
 
-  <!-- Photography Editorial Grid (12 shuffled, zero gaps) -->
-  <section id="photos" class="wrap section-block">
-    <div class="section-head">
+  <!-- ACT III: Contact Sheet -->
+  <section id="photos" class="wrap cinema-act" data-act="ACT III · FRAMES">
+    <div class="act-head">
       <div>
-        <span class="eyebrow">03 / PHOTOGRAPHY</span>
+        <span class="act-tag">ACT III · STILL FRAMES</span>
         <h2>Contact Sheet</h2>
       </div>
-      <p class="head-note">12 frames per load · Hover to inspect full frame · Click to expand</p>
+      <p class="act-note">12 frames per load · Hover to inspect · Tap for full frame</p>
     </div>
     <div id="photo-grid" class="sheet-grid"></div>
-    <div class="ig-banner">
+    <div class="glass-card ig-banner">
       <div>
-        <strong>New drops land on Instagram first</strong>
-        <span>Behind-the-scenes clips, location pins, and unedited frames.</span>
+        <strong>Fresh scenes drop on Instagram first</strong>
+        <span>Unpublished mountain angles, location notes, and late-night edits.</span>
       </div>
       <a
         href="https://www.instagram.com/aaradhya__rane/"
         target="_blank"
         rel="noopener noreferrer"
-        class="btn-saffron"
+        class="glass-btn glass-btn-accent"
       >
         Follow @aaradhya__rane
       </a>
     </div>
   </section>
 
-  <!-- Vertical 9:16 Reels Strip (5 shuffled) -->
-  <section id="videos" class="wrap section-block">
-    <div class="section-head">
+  <!-- ACT IV: Vertical 9:16 Reels -->
+  <section id="videos" class="wrap cinema-act" data-act="ACT IV · REELS">
+    <div class="act-head">
       <div>
-        <span class="eyebrow">04 / VERTICAL CINEMA</span>
+        <span class="act-tag">ACT IV · VERTICAL SHORTS</span>
         <h2>9:16 Reels</h2>
       </div>
-      <p class="head-note">5 randomized cuts · Hover to scale · Full screen on PC &amp; phone</p>
+      <p class="act-note">5 randomized cuts · Hover to zoom · Full screen on iPhone &amp; desktop</p>
     </div>
     <div id="video-grid" class="reels-strip"></div>
   </section>
 
-  <!-- Direct Instagram DM Enquiry (Zero Google Sheets) -->
-  <section id="enquiry" class="wrap section-block">
-    <div class="dm-panel">
+  <!-- ACT V: Direct Instagram DM Enquiry -->
+  <section id="enquiry" class="wrap cinema-act" data-act="ACT V · CREDITS">
+    <div class="glass-card dm-panel">
       <div class="dm-copy">
-        <span class="eyebrow">05 / DIRECT ENQUIRY</span>
-        <h2>Skip forms.<br />Open the DM.</h2>
+        <span class="act-tag">ACT V · CREDITS &amp; BOOKING</span>
+        <h2>Direct to<br />Instagram DM.</h2>
         <p>
-          No spreadsheets or backend queues. Fill your brief and it copies straight to your clipboard while opening <strong>@aaradhya__rane</strong> messages.
+          No spreadsheets or backend forms. Your brief copies to the clipboard and opens <strong>@aaradhya__rane</strong> messages directly.
         </p>
         <div class="social-pills">
-          <a href="https://www.instagram.com/aaradhya__rane/" target="_blank" rel="noopener noreferrer" class="social-pill">Instagram</a>
-          <a href="https://www.linkedin.com/in/aaradhya-rane-867a4024b/" target="_blank" rel="noopener noreferrer" class="social-pill">LinkedIn</a>
-          <a href="https://github.com/aaradhya1763" target="_blank" rel="noopener noreferrer" class="social-pill">GitHub</a>
+          <a href="https://www.instagram.com/aaradhya__rane/" target="_blank" rel="noopener noreferrer" class="glass-btn glass-btn-sm">Instagram</a>
+          <a href="https://www.linkedin.com/in/aaradhya-rane-867a4024b/" target="_blank" rel="noopener noreferrer" class="glass-btn glass-btn-sm">LinkedIn</a>
+          <a href="https://github.com/aaradhya1763" target="_blank" rel="noopener noreferrer" class="glass-btn glass-btn-sm">GitHub</a>
           <!-- Uncomment when ready:
-          <a href="https://www.pinterest.com/YOUR_HANDLE/" target="_blank" rel="noopener noreferrer" class="social-pill">Pinterest</a>
-          <a href="https://g.page/r/YOUR_GOOGLE_REVIEW_LINK/review" target="_blank" rel="noopener noreferrer" class="social-pill">Google Reviews</a>
+          <a href="https://www.pinterest.com/YOUR_HANDLE/" target="_blank" rel="noopener noreferrer" class="glass-btn glass-btn-sm">Pinterest</a>
+          <a href="https://g.page/r/YOUR_GOOGLE_REVIEW_LINK/review" target="_blank" rel="noopener noreferrer" class="glass-btn glass-btn-sm">Google Reviews</a>
           -->
         </div>
         <div class="dm-tag">अंत अस्ति प्रारंभ · Mumbai &amp; Touring</div>
@@ -242,7 +257,7 @@
           <label for="message">Brief</label>
           <textarea id="message" rows="3" required placeholder="Dates, destination, or direction..."></textarea>
         </div>
-        <button id="submit-btn" type="submit" class="btn-saffron full">
+        <button id="submit-btn" type="submit" class="glass-btn glass-btn-accent full">
           Copy Brief &amp; Open Instagram DM
         </button>
         <p id="form-status" class="dm-status"></p>
@@ -274,7 +289,7 @@
       href="https://www.instagram.com/aaradhya__rane/"
       target="_blank"
       rel="noopener noreferrer"
-      class="btn-saffron"
+      class="glass-btn glass-btn-accent"
     >
       Follow @aaradhya__rane
     </a>
