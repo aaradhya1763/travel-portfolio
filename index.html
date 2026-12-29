@@ -23,7 +23,7 @@
       <a href="#about">About</a>
       <a href="#photos">Photos</a>
       <a href="#videos">Reels</a>
-      <a href="#enquiry">Enquiry</a>
+      <a href="#enquiry">DM Enquiry</a>
     </nav>
     <a
       href="https://www.instagram.com/aaradhya__rane/"
@@ -62,11 +62,14 @@
   <section id="featured-video" class="section featured-video-section">
     <div class="section-header">
       <h2>Featured Film</h2>
-      <p>A random highlight from the road—pauses automatically when you scroll past.</p>
+      <p>Plays muted when in view and pauses automatically when you scroll past.</p>
     </div>
     <div id="featured-video-wrap" class="featured-video-wrap">
       <div id="featured-player-box" class="featured-player-box"></div>
       <div class="featured-video-actions">
+        <button id="featured-mute-btn" class="btn-secondary btn-sm" type="button">
+          Unmute
+        </button>
         <button id="featured-fs-btn" class="btn-secondary btn-sm" type="button">
           &#x26F6; Full Screen
         </button>
@@ -112,11 +115,11 @@
     <div id="video-grid" class="video-grid"></div>
   </section>
 
-  <!-- Enquiry Section -->
+  <!-- Direct Instagram DM Enquiry Section (No Google Sheets) -->
   <section id="enquiry" class="section">
     <div class="section-header">
-      <h2>Enquiry &amp; Collaborations</h2>
-      <p>For travel shoots, brand collaborations, or reel edits.</p>
+      <h2>Direct DM Enquiry</h2>
+      <p>Copies your brief and opens @aaradhya__rane DMs directly—no spreadsheets.</p>
     </div>
     <form id="enquiry-form" class="enquiry-form">
       <div class="form-group">
@@ -154,7 +157,7 @@
         ></textarea>
       </div>
       <button type="submit" id="submit-btn" class="btn-primary full-width">
-        Send Enquiry
+        Copy &amp; Open Instagram DM
       </button>
       <p id="form-status" class="form-status"></p>
     </form>
