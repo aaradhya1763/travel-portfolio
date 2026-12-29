@@ -2,8 +2,6 @@
 const INSTAGRAM_DM_URL = "https://ig.me/m/aaradhya__rane";
 
 // 2. Featured Videos (randomly picks 1 below Hero on every load)
-// Add a direct mp4Url (e.g. "media/featured.mp4") for true muted scroll autoplay;
-// falls back to Google Drive /preview iframe when mp4Url is blank.
 const FEATURED_VIDEOS = [
   {
     mp4Url: "",
@@ -60,6 +58,138 @@ function openFullscreen(el) {
   else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
   else if (el.msRequestFullscreen) el.msRequestFullscreen();
 }
+
+// Dynamic Scroll Palette Pool (non-pink cinema grades + any CORS-readable image samples)
+const SCROLL_GRADES = [
+  [[243, 156, 72], [92, 159, 214]],
+  [[226, 178, 96], [64, 128, 172]],
+  [[112, 180, 198], [238, 146, 76]],
+  [[214, 134, 62], [116, 145, 184]],
+  [[130, 196, 168], [232, 168, 86]],
+  [[240, 184, 110], [82, 136, 196]]
+];
+
+const sampledColors = [];
+
+function rgbToHsl(r, g, b) {
+  r /= 255; g /= 255; b /= 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b);
+  let h = 0, s = 0;
+  const l = (max + min) / 2;
+  if (max !== min) {
+    const d = max - min;
+    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    switch (max) {
+      case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+      case g: h = (b - r) / d + 2; break;
+      case b: h = (r - g) / d + 4; break;
+    }
+    h /= 6;
+  }
+  return [h * 360, s, l];
+}
+
+function sampleImageColors(img) {
+  try {
+    const canvas = document.createElement("canvas");
+    canvas.width = 16;
+    canvas.height = 16;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(img, 0, 0, 16, 16);
+    const data = ctx.getImageData(0, 0, 16, 16).data;
+    for (let i = 0; i < data.length; i += 32) {
+      const r = data[i], g = data[i + 1], b = data[i + 2], a = data[i + 3];
+      if (a < 180) continue;
+      const [h, s, l] = rgbToHsl(r, g, b);
+      const isPink = h > 295 && h < 348;
+      if (!isPink && s > 0.3 && l > 0.25 && l < 0.78) {
+        sampledColors.push([r, g, b]);
+        if (sampledColors.length > 36) sampledColors.shift();
+      }
+    }
+  } catch {
+    // CORS-blocked Drive frames keep the cinema grade pool active
+  }
+}
+
+let lastGradeBucket = -1;
+
+function applyScrollGrade(progressPct) {
+  const bucket = Math.floor(progressPct / 16);
+  if (bucket === lastGradeBucket) return;
+  lastGradeBucket = bucket;
+
+  let primary, secondary;
+  if (sampledColors.length >= 4 && bucket % 2 === 1) {
+    primary = sampledColors[bucket % sampledColors.length];
+    secondary = sampledColors[(bucket * 3 + 1) % sampledColors.length];
+  } else {
+    const pair = SCROLL_GRADES[bucket % SCROLL_GRADES.length];
+    [primary, secondary] = pair;
+  }
+
+  const root = document.documentElement.style;
+  root.setProperty("--accent", `rgb(${primary[0]}, ${primary[1]}, ${primary[2]})`);
+  root.setProperty("--accent-rgb", `${primary[0]}, ${primary[1]}, ${primary[2]}`);
+  root.setProperty("--secondary", `rgb(${secondary[0]}, ${secondary[1]}, ${secondary[2]})`);
+  root.setProperty("--secondary-rgb", `${secondary[0]}, ${secondary[1]}, ${secondary[2]}`);
+
+  const swatchesEl = document.getElementById("palette-swatches");
+  const captionEl = document.getElementById("palette-caption");
+  if (swatchesEl) {
+    swatchesEl.innerHTML = `
+      <span class="palette-swatch" style="background:rgb(${primary[0]},${primary[1]},${primary[2]})"></span>
+      <span class="palette-swatch" style="background:rgb(${secondary[0]},${secondary[1]},${secondary[2]})"></span>
+    `;
+  }
+  if (captionEl) captionEl.textContent = `Cut grade #${bucket + 1} · shifts on scroll`;
+}
+
+// Movie Timecode + Constant Backdrop Scroll Driver
+const progressBar = document.getElementById("reel-progress-bar");
+const timecodeEl = document.getElementById("reel-timecode");
+const actLabelEl = document.getElementById("reel-act-label");
+const acts = Array.from(document.querySelectorAll(".cinema-act"));
+
+function updateMovieScroll() {
+  const scrollTop = window.scrollY || window.pageYOffset;
+  const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  const t = Math.min(1, Math.max(0, scrollTop / maxScroll));
+  const pct = t * 100;
+
+  document.documentElement.style.setProperty("--scroll-t", t.toFixed(3));
+  if (progressBar) progressBar.style.width = `${pct}%`;
+
+  const totalSeconds = Math.floor(t * 150);
+  const mins = String(Math.floor(totalSeconds / 60)).padStart(2, "0");
+  const secs = String(totalSeconds % 60).padStart(2, "0");
+  if (timecodeEl) timecodeEl.textContent = `REEL 01 · ${mins}:${secs}`;
+
+  let currentAct = "OPENING";
+  for (const act of acts) {
+    const rect = act.getBoundingClientRect();
+    if (rect.top <= window.innerHeight * 0.45) {
+      currentAct = act.dataset.act || currentAct;
+    }
+  }
+  if (actLabelEl) actLabelEl.textContent = currentAct;
+
+  applyScrollGrade(pct);
+}
+
+window.addEventListener("scroll", updateMovieScroll, { passive: true });
+updateMovieScroll();
+
+// Act-by-Act Reveal
+const actObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) entry.target.classList.add("is-visible");
+    });
+  },
+  { threshold: 0.1 }
+);
+acts.forEach((act) => actObserver.observe(act));
 
 // Featured Video: muted playback on scroll when mp4Url is set; Drive iframe fallback
 const featuredBox = document.getElementById("featured-player-box");
@@ -139,7 +269,13 @@ function renderTile(item, container) {
   const url = `https://lh3.googleusercontent.com/d/${item.id}`;
   const tile = document.createElement("div");
   tile.className = "frame-tile";
-  tile.innerHTML = `<img src="${url}" alt="${item.alt}" loading="lazy" />`;
+  const img = document.createElement("img");
+  img.src = url;
+  img.alt = item.alt;
+  img.loading = "lazy";
+  img.crossOrigin = "anonymous";
+  img.addEventListener("load", () => sampleImageColors(img), { once: true });
+  tile.appendChild(img);
   tile.addEventListener("click", () => {
     lightboxImg.src = url;
     lightbox.classList.remove("hidden");
@@ -164,7 +300,7 @@ lightbox.addEventListener("click", (e) => {
 const videoGrid = document.getElementById("video-grid");
 shuffleAndPick(ALL_VIDEOS, 5).forEach((video) => {
   const tile = document.createElement("div");
-  tile.className = "reel-tile";
+  tile.className = "glass-card reel-tile";
   tile.innerHTML = `
     <div class="reel-media">
       <iframe
